@@ -1,0 +1,28 @@
+{
+ "Layers": [
+  {
+   "Name": "Reformatting CopyNode for Input Tensor 0 to {ForeignNode[/fixture]}",
+   "LayerType": "Reformat"
+  },
+  {
+   "Name": "{ForeignNode[/fixture/a0.../fixture/b0]}",
+   "LayerType": "DLA"
+  },
+  {
+   "Name": "/up/Resize",
+   "LayerType": "Resize"
+  },
+  {
+   "Name": "{ForeignNode[/fixture/a1.../fixture/b1]}",
+   "LayerType": "DLA"
+  },
+  {
+   "Name": "Reformatting CopyNode for Output Tensor 0 to depthnet_out",
+   "LayerType": "Reformat"
+  }
+ ],
+ "Bindings": [
+  "images",
+  "depthnet_out"
+ ]
+}

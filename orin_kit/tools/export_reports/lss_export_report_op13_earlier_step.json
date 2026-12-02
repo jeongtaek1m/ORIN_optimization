@@ -1,0 +1,76 @@
+{
+ "camenc": {
+  "file": "/tmp/claude-1000/-home-user/a86f4260-0608-4bab-a67b-d75f4b437b72/scratchpad/orin_study/lss_graph/onnx/camenc_op13.onnx",
+  "export_s": 1.0,
+  "out_shape": [
+   6,
+   105,
+   14,
+   30
+  ],
+  "ort_vs_torch_maxabs": 9.655952453613281e-06,
+  "ort_vs_torch_rel_to_max": 9.645385152375175e-07,
+  "size_MB": 32.03,
+  "sim_file": "/tmp/claude-1000/-home-user/a86f4260-0608-4bab-a67b-d75f4b437b72/scratchpad/orin_study/lss_graph/onnx/camenc_op13_sim.onnx",
+  "sim_ok": true,
+  "sim_vs_torch_maxabs": 9.655952453613281e-06,
+  "n_nodes_raw": 530,
+  "n_nodes_sim": 240
+ },
+ "lift": {
+  "file": "/tmp/claude-1000/-home-user/a86f4260-0608-4bab-a67b-d75f4b437b72/scratchpad/orin_study/lss_graph/onnx/lift_op13.onnx",
+  "export_s": 0.0,
+  "out_shape": [
+   6,
+   64,
+   41,
+   14,
+   30
+  ],
+  "ort_vs_torch_maxabs": 2.980232238769531e-07,
+  "ort_vs_torch_rel_to_max": 1.852422123432962e-07,
+  "size_MB": 0.0,
+  "sim_file": "/tmp/claude-1000/-home-user/a86f4260-0608-4bab-a67b-d75f4b437b72/scratchpad/orin_study/lss_graph/onnx/lift_op13_sim.onnx",
+  "sim_ok": true,
+  "sim_vs_torch_maxabs": 2.980232238769531e-07,
+  "n_nodes_raw": 16,
+  "n_nodes_sim": 6
+ },
+ "lift_prior": {
+  "file": "/tmp/claude-1000/-home-user/a86f4260-0608-4bab-a67b-d75f4b437b72/scratchpad/orin_study/lss_graph/onnx/lift_prior_op13.onnx",
+  "export_s": 0.0,
+  "out_shape": [
+   6,
+   64,
+   41,
+   14,
+   30
+  ],
+  "ort_vs_torch_maxabs": 5.960464477539062e-07,
+  "ort_vs_torch_rel_to_max": 2.2956632442000758e-07,
+  "size_MB": 0.0,
+  "sim_file": "/tmp/claude-1000/-home-user/a86f4260-0608-4bab-a67b-d75f4b437b72/scratchpad/orin_study/lss_graph/onnx/lift_prior_op13_sim.onnx",
+  "sim_ok": true,
+  "sim_vs_torch_maxabs": 5.960464477539062e-07,
+  "n_nodes_raw": 29,
+  "n_nodes_sim": 12
+ },
+ "bevenc": {
+  "file": "/tmp/claude-1000/-home-user/a86f4260-0608-4bab-a67b-d75f4b437b72/scratchpad/orin_study/lss_graph/onnx/bevenc_op13.onnx",
+  "export_s": 0.4,
+  "out_shape": [
+   1,
+   1,
+   200,
+   200
+  ],
+  "ort_vs_torch_maxabs": 0.00025177001953125,
+  "ort_vs_torch_rel_to_max": 7.909181505169969e-06,
+  "size_MB": 18.39,
+  "sim_file": "/tmp/claude-1000/-home-user/a86f4260-0608-4bab-a67b-d75f4b437b72/scratchpad/orin_study/lss_graph/onnx/bevenc_op13_sim.onnx",
+  "sim_ok": true,
+  "sim_vs_torch_maxabs": 0.00025177001953125,
+  "n_nodes_raw": 46,
+  "n_nodes_sim": 44
+ }
+}

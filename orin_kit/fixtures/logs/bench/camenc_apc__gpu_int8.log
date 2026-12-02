@@ -1,0 +1,23 @@
+SYNTHETIC FIXTURE - hand-written to test scripts/parse_results.py. These numbers are NOT measurements.
+# cmd: trtexec --loadEngine=engines/camenc_apc__gpu_int8.engine --iterations=20 --duration=20 (fixture)
+&&&& RUNNING TensorRT.trtexec [TensorRT v100300] # trtexec --loadEngine=engines/camenc_apc__gpu_int8.engine
+[11/22/2026-10:00:00] [I] === Inference Options ===
+[11/22/2026-10:00:03] [I] Engine deserialized in 2.0 sec.
+[11/22/2026-10:00:05] [I] Starting inference
+[11/22/2026-10:00:07] [I] Warmup completed 20 queries over 2000 ms
+[11/22/2026-10:00:27] [I] Timing trace has 200 queries over 20.0 s
+[11/22/2026-10:00:27] [I] 
+[11/22/2026-10:00:27] [I] === Trace details ===
+[11/22/2026-10:00:27] [I] Average on 10 runs - GPU latency: 5.000 ms - Host latency: 5.000 ms (enqueue 0.5 ms)
+[11/22/2026-10:00:27] [I] === Performance summary ===
+[11/22/2026-10:00:27] [I] Throughput: 200.0000 qps
+[11/22/2026-10:00:27] [I] Latency: min = 4.95 ms, max = 5.2 ms, mean = 5.03 ms, median = 5.01 ms, percentile(90%) = 5.05 ms, percentile(95%) = 5.1 ms, percentile(99%) = 5.175 ms
+[11/22/2026-10:00:27] [I] Enqueue Time: min = 0.4 ms, max = 0.6 ms, mean = 0.5 ms, median = 0.5 ms, percentile(90%) = 0.55 ms, percentile(95%) = 0.58 ms, percentile(99%) = 0.6 ms
+[11/22/2026-10:00:27] [I] H2D Latency: min = 0 ms, max = 0 ms, mean = 0 ms, median = 0 ms, percentile(90%) = 0 ms, percentile(95%) = 0 ms, percentile(99%) = 0 ms
+[11/22/2026-10:00:27] [I] GPU Compute Time: min = 4.95 ms, max = 5.2 ms, mean = 5.025 ms, median = 5 ms, percentile(90%) = 5.05 ms, percentile(95%) = 5.1 ms, percentile(99%) = 5.15 ms
+[11/22/2026-10:00:27] [I] D2H Latency: min = 0 ms, max = 0 ms, mean = 0 ms, median = 0 ms, percentile(90%) = 0 ms, percentile(95%) = 0 ms, percentile(99%) = 0 ms
+[11/22/2026-10:00:27] [I] Total Host Walltime: 20.1 s
+[11/22/2026-10:00:27] [I] Total GPU Compute Time: 20.0 s
+[11/22/2026-10:00:27] [I] Explanations of the performance metrics are printed in the verbose logs.
+&&&& PASSED TensorRT.trtexec [TensorRT v100300] # trtexec --loadEngine=engines/camenc_apc__gpu_int8.engine
+# end: 2026-11-22 10:00:50 rc=0

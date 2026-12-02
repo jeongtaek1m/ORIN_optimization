@@ -1,0 +1,7 @@
+SYNTHETIC FIXTURE - hand-written to test scripts/parse_results.py. These numbers are NOT measurements.
+# cmd: trtexec --loadEngine=engines/camenc__dla0_fp16.engine --useDLACore=0 --iterations=20 --duration=20 (fixture)
+&&&& RUNNING TensorRT.trtexec [TensorRT v100300] # trtexec --loadEngine=engines/camenc__dla0_fp16.engine --useDLACore=0
+[11/22/2026-10:00:00] [I] === Inference Options ===
+[11/22/2026-10:00:03] [I] Engine deserialized in 2.0 sec.
+[11/22/2026-10:00:05] [I] Starting inference
+[11/22/2026-10:00:06] [E] (fixture) process killed before the summary

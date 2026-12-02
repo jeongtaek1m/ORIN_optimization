@@ -1,0 +1,16 @@
+SYNTHETIC FIXTURE - hand-written to test scripts/parse_results.py. These numbers are NOT measurements.
+== date
+Sun Nov 22 09:00:00 KST 2026
+== device-tree model
+FIXTURE Jetson AGX Orin (synthetic)
+== /etc/nv_tegra_release
+# R36 (release), REVISION: 4.3, GCID: 0, BOARD: generic, EABI: aarch64, DATE: fixture
+== packages
+nvidia-jetpack 6.2+fixture
+tensorrt 10.3.0.30-1+fixture
+== nvpmodel -q
+NV Power Mode: MAXN
+0
+== memory
+               total        used        free      shared  buff/cache   available
+Mem:           62841        3000       50000          10        9000       59000

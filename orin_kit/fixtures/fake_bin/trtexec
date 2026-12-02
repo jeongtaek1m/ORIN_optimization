@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""FAKE trtexec for testing scripts/run_all.sh control flow on a machine without TensorRT.
+
+It mimics the log format of TensorRT 10.3 trtexec and prints made-up numbers. NOTHING it prints is a
+measurement. Usage: TRTEXEC=fixtures/fake_bin/trtexec bash scripts/run_all.sh --yes
+Env: FAKE_FAIL="<engine substrings>" makes matching builds fail; FAKE_SLEEP caps sleeping (default 1 s).
+"""
+import array
+import json
+import os
+import re
+import sys
+import time
+import zlib
+
+FLAGS = ("--onnx --saveEngine --loadEngine --fp16 --int8 --useDLACore --allowGPUFallback --memPoolSize "
+         "--profilingVerbosity --dumpLayerInfo --exportLayerInfo --skipInference --iterations --duration --warmUp "
+         "--useSpinWait --noDataTransfers --separateProfileRun --dumpProfile --exportProfile --loadInputs "
+         "--exportOutput --verbose --inputIOFormats --outputIOFormats")
+KIT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REF = {"ud_s378": "ref/unidepthv2_vits14_378x658_b6_depth_img0.f32",
+       "ud_l378": "ref/unidepthv2_vitl14_378x658_b6_depth_img0.f32",
+       "ud_s252": "ref/unidepthv2_vits14_252x448_b6_depth_img0.f32"}
+
+
+def log(msg, level="I"):
+    print("[%s] [%s] %s" % (time.strftime("%m/%d/%Y-%H:%M:%S"), level, msg), flush=True)
+
+
+def opts(argv):
+    o = {}
+    for a in argv:
+        k, _, v = a.partition("=")
+        o[k] = v
+    return o
+
+
+def main():
+    argv = sys.argv[1:]
+    if "--help" in argv or "-h" in argv:
+        print("FAKE trtexec (test stub). Flags: " + FLAGS)
+        return 0
+    o = opts(argv)
+    cap = float(os.environ.get("FAKE_SLEEP", "1"))
+    print("&&&& RUNNING TensorRT.trtexec [TensorRT v100300] # FAKE trtexec " + " ".join(argv), flush=True)
+    if "--onnx" in o:  # build
+        eng = os.path.basename(o.get("--saveEngine", "x.engine"))[:-7]
+        fails = [s for s in os.environ.get("FAKE_FAIL", "").split() if s and s in eng]
+        if not os.path.exists(o["--onnx"]) or fails:
+            log("FAKE failure for %s" % eng, "E")
+            print("&&&& FAILED TensorRT.trtexec [TensorRT v100300] # FAKE", flush=True)
+            return 1
+        if "--useDLACore" in o and "_hp" in eng:  # FAKE: the half_pixel variants stay on the DLA
+            log("[TRT] ---------- Layers Running on DLA ----------")
+            log("[TRT] [DlaLayer] {ForeignNode[/fake/a.../fake/d]}")
+            log("[TRT] ---------- Layers Running on GPU ----------")
+        elif "--useDLACore" in o:
+            for name in ("Layer '/up/Resize' (RESIZE): Unsupported on DLA. Switching this layer's device type to GPU.",):
+                log("[TRT] " + name, "W")
+            log("[TRT] ---------- Layers Running on DLA ----------")
+            log("[TRT] [DlaLayer] {ForeignNode[/fake/a.../fake/b]}")
+            log("[TRT] [DlaLayer] {ForeignNode[/fake/c.../fake/d]}")
+            log("[TRT] ---------- Layers Running on GPU ----------")
+            log("[TRT] [GpuLayer] RESIZE: /up/Resize")
+        with open(o["--saveEngine"], "w") as f:
+            f.write("FAKE ENGINE\n")
+        if "--exportLayerInfo" in o:
+            with open(o["--exportLayerInfo"], "w") as f:
+                json.dump({"Layers": [{"Name": "fake", "LayerType": "Reformat"}], "Bindings": []}, f)
+        log("Engine built in 0.1 sec.")
+        print("&&&& PASSED TensorRT.trtexec [TensorRT v100300] # FAKE", flush=True)
+        return 0
+    eng_path = o.get("--loadEngine", "")
+    if not os.path.exists(eng_path):
+        log("FAKE: engine file missing", "E")
+        print("&&&& FAILED TensorRT.trtexec [TensorRT v100300] # FAKE", flush=True)
+        return 1
+    eng = os.path.basename(eng_path)[:-7]
+    log("Engine deserialized in 0.1 sec.")
+    log("Starting inference")
+    dur = float(o.get("--duration", "3"))
+    time.sleep(3600 if dur > 300 else min(dur, cap))  # background loads (huge duration) wait to be stopped
+    med = 1 + zlib.crc32(eng.encode()) % 100 / 10.0  # arbitrary, deterministic, FAKE
+    log("Warmup completed 1 queries over 0 ms")
+    log("Timing trace has 10 queries over %.1f s" % min(dur, cap))
+    log("=== Performance summary ===")
+    log("Throughput: %.3f qps" % (1000.0 / med))
+    s = "min = %.3f ms, max = %.3f ms, mean = %.3f ms, median = %.3f ms, percentile(90%%) = %.3f ms, " \
+        "percentile(95%%) = %.3f ms, percentile(99%%) = %.3f ms" % ((med,) * 7)
+    log("Latency: " + s)
+    log("GPU Compute Time: " + s)
+    if "--exportOutput" in o:
+        m = re.match(r"(ud_\w+?)__", eng)
+        ref = array.array("f")
+        with open(os.path.join(KIT, REF[m.group(1)]), "rb") as f:
+            ref.frombytes(f.read())
+        hw = {"ud_s252": (252, 448)}.get(m.group(1), (378, 658))
+        z = ["%.6g" % (v * 1.002) for v in ref]  # FAKE: reference + 0.2 %
+        zeros = ["0"] * (hw[0] * hw[1])
+        vals = (zeros + zeros + z) * 6
+        with open(o["--exportOutput"], "w") as f:
+            f.write('[\n  { "name" : "pts_3d"\n  , "dimensions" : "6x3x%dx%d"\n  , "values" : [ %s ]\n  }\n]\n'
+                    % (hw[0], hw[1], ", ".join(vals)))
+    print("&&&& PASSED TensorRT.trtexec [TensorRT v100300] # FAKE", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

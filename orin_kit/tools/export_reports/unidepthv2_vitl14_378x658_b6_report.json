@@ -1,0 +1,198 @@
+{
+ "tag": "unidepthv2_vitl14_378x658_b6",
+ "backbone": "vitl",
+ "repo": "lpiccinelli/unidepth-v2-vitl14",
+ "pixels_budget": "level0",
+ "net_input_hw": [
+  378,
+  658
+ ],
+ "resize_factor": 0.408248290463863,
+ "image": "/data1/RoboGeo/carla_geobev/sweeps/RGB-CAM_FRONT/SimBEV-scene-0000-frame-0010-RGB-subcompact__CAM_FRONT.jpg",
+ "K": [
+  [
+   953.4029,
+   0.0,
+   800.0
+  ],
+  [
+   0.0,
+   953.4029,
+   450.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "opset": 17,
+ "batch": 6,
+ "torch": "2.4.1+cu118",
+ "onnx": "1.17.0",
+ "onnxruntime": "1.20.1",
+ "patch_check_aa_matmul_vs_antialias_resize_max_abs": 2.980232238769531e-07,
+ "patch_check_explicit_vs_sdpa_max_abs": 5.364418029785156e-07,
+ "export_s": 8.1,
+ "patched_calls_during_export": {
+  "attention": 30,
+  "aa_resize": 1
+ },
+ "onnxsim_s": 37.7,
+ "onnxsim_check": true,
+ "graph": {
+  "checker": "ok (full_check=True)",
+  "opset": [
+   [
+    "",
+    17
+   ]
+  ],
+  "size_MB": 1349.9,
+  "n_nodes": 1155,
+  "inputs": {
+   "rgbs": [
+    6,
+    3,
+    378,
+    658
+   ],
+   "rays": [
+    6,
+    3,
+    378,
+    658
+   ]
+  },
+  "outputs": {
+   "pts_3d": [
+    6,
+    3,
+    378,
+    658
+   ],
+   "confidence": [
+    6,
+    1,
+    378,
+    658
+   ],
+   "intrinsics": [
+    6,
+    3,
+    3
+   ]
+  },
+  "value_dtypes": {
+   "FLOAT": 1155,
+   "BOOL": 3,
+   "INT32": 3
+  },
+  "double_initializers": 0,
+  "op_inventory": {
+   "Add": 229,
+   "MatMul": 203,
+   "Mul": 158,
+   "Transpose": 108,
+   "Reshape": 88,
+   "Gather": 79,
+   "LayerNormalization": 74,
+   "Div": 34,
+   "Erf": 32,
+   "Softmax": 30,
+   "Conv": 22,
+   "Squeeze": 17,
+   "LeakyRelu": 14,
+   "Slice": 8,
+   "Split": 7,
+   "Unsqueeze": 7,
+   "Resize": 6,
+   "Concat": 4,
+   "Exp": 4,
+   "ScatterND": 4,
+   "Clip": 4,
+   "Pad": 4,
+   "ConvTranspose": 3,
+   "Sigmoid": 2,
+   "Cast": 2,
+   "Sub": 2,
+   "Where": 2,
+   "ReduceL2": 1,
+   "Acos": 1,
+   "Abs": 1,
+   "GreaterOrEqual": 1,
+   "Atan": 1,
+   "Greater": 1,
+   "Less": 1,
+   "Sin": 1
+  },
+  "attention_softmax_patterns": {
+   "explicit_q_scaled_only": 30
+  },
+  "resize_pad_modes": {
+   "Resize:linear:half_pixel": 3,
+   "Resize:linear:align_corners": 3,
+   "Pad:reflect:": 4
+  }
+ },
+ "torch_patched_vs_unpatched_b1": {
+  "max_abs_m": 0.000946044921875,
+  "mean_abs_m": 1.8946910131489858e-05,
+  "max_rel": 5.414485258370405e-06,
+  "ref_median_m": 22.918243408203125
+ },
+ "torch_module_vs_infer_fullres_img0": {
+  "max_abs_m": 0.00091552734375,
+  "mean_abs_m": 1.647277531446889e-05,
+  "max_rel": 4.8771216825116426e-06,
+  "ref_median_m": 22.937536239624023
+ },
+ "ort_cpu_b6_s": 11.4,
+ "ort_output_shapes": {
+  "pts_3d": [
+   6,
+   3,
+   378,
+   658
+  ],
+  "confidence": [
+   6,
+   1,
+   378,
+   658
+  ],
+  "intrinsics": [
+   6,
+   3,
+   3
+  ]
+ },
+ "ort_vs_torch_b6_depth": {
+  "max_abs_m": 0.020263671875,
+  "mean_abs_m": 6.944304186617956e-05,
+  "max_rel": 0.00014350438141264021,
+  "ref_median_m": 22.918243408203125,
+  "per_image_max_abs_m": [
+   0.020263671875,
+   0.020263671875,
+   0.020263671875,
+   0.020263671875,
+   0.020263671875,
+   0.020263671875
+  ]
+ },
+ "ort_vs_torch_b6_confidence_max_abs": 0.07354736328125,
+ "ort_vs_torch_b6_lss_cells_14x30": {
+  "max_abs_m": 0.001800537109375,
+  "mean_abs_m": 3.0821371183265e-05,
+  "max_rel": 2.8576896511367522e-05,
+  "ref_median_m": 14.88931655883789
+ },
+ "kit_files": [
+  "onnx/unidepthv2_vitl14_378x658_b6.onnx",
+  "inputs/378x658_rgbs_b6.f32",
+  "inputs/378x658_rays_b6.f32",
+  "ref/unidepthv2_vitl14_378x658_b6_depth_img0.f32"
+ ],
+ "total_s": 90.3
+}

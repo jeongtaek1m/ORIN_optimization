@@ -1,0 +1,11 @@
+SYNTHETIC FIXTURE - hand-written to test scripts/parse_results.py. These numbers are NOT measurements.
+&&&& RUNNING TensorRT.trtexec [TensorRT v100300] # trtexec --onnx=onnx/x.onnx --saveEngine=engines/camenc_apc_hp__dla0_int8.engine --useDLACore=0 --allowGPUFallback
+[11/22/2026-09:00:00] [I] Start parsing network model.
+[11/22/2026-09:00:02] [W] [TRT] {ForeignNode[/fixture/x.../fixture/y]} cannot be compiled by DLA, falling back to GPU
+[11/22/2026-09:00:02] [W] [TRT] Only 16 DLA loadables can be loaded per DLA core. Switching to GPU for layer /fixture/z
+[11/22/2026-09:00:03] [I] [TRT] ---------- Layers Running on DLA ----------
+[11/22/2026-09:00:03] [I] [TRT] [DlaLayer] {ForeignNode[/fixture/a0.../fixture/b0]}
+[11/22/2026-09:00:03] [I] [TRT] ---------- Layers Running on GPU ----------
+[11/22/2026-09:00:03] [I] [TRT] [GpuLayer] CONVOLUTION: /fixture/convolution_0
+[11/22/2026-09:01:40] [I] Engine built in 100.0 sec.
+&&&& PASSED TensorRT.trtexec [TensorRT v100300] # trtexec (fixture)

@@ -1,0 +1,107 @@
+{
+ "camenc_op13_sim": {
+  "checker": "ok",
+  "inputs": {
+   "images": [
+    6,
+    3,
+    224,
+    480
+   ]
+  },
+  "outputs": {
+   "depthnet_out": [
+    6,
+    105,
+    14,
+    30
+   ]
+  }
+ },
+ "camenc_avgpoolchain_op13_sim": {
+  "checker": "ok",
+  "inputs": {
+   "images": [
+    6,
+    3,
+    224,
+    480
+   ]
+  },
+  "outputs": {
+   "depthnet_out": [
+    6,
+    105,
+    14,
+    30
+   ]
+  }
+ },
+ "bevenc_op13_sim": {
+  "checker": "ok",
+  "inputs": {
+   "bev_feat": [
+    1,
+    64,
+    200,
+    200
+   ]
+  },
+  "outputs": {
+   "bev_logits": [
+    1,
+    1,
+    200,
+    200
+   ]
+  }
+ },
+ "lift_op13_sim": {
+  "checker": "ok",
+  "inputs": {
+   "depthnet_out": [
+    6,
+    105,
+    14,
+    30
+   ]
+  },
+  "outputs": {
+   "lifted": [
+    6,
+    64,
+    41,
+    14,
+    30
+   ]
+  }
+ },
+ "lift_prior_op13_sim": {
+  "checker": "ok",
+  "inputs": {
+   "depthnet_out": [
+    6,
+    105,
+    14,
+    30
+   ],
+   "unidepth_cell_depth": [
+    6,
+    1,
+    14,
+    30
+   ]
+  },
+  "outputs": {
+   "lifted": [
+    6,
+    64,
+    41,
+    14,
+    30
+   ]
+  }
+ },
+ "camenc_vs_avgpoolchain_max_abs": 9.5367431640625e-06,
+ "camenc_out_abs_max": 11.041033744812012
+}

@@ -1,0 +1,89 @@
+{
+ "note": "half_pixel != align_corners numerically: timing/placement only until fine-tuned",
+ "onnx": "1.17.0",
+ "onnxruntime": "1.20.1",
+ "input": "standard normal, seed 7",
+ "camenc_avgpoolchain_hp": {
+  "file": "onnx/camenc_avgpoolchain_hp_op13_sim.onnx",
+  "bytes": 31991081,
+  "md5": "33ec77f338d52661bad52a36aa6de810",
+  "checker": "ok (full_check=True)",
+  "inputs": {
+   "images": [
+    6,
+    3,
+    224,
+    480
+   ]
+  },
+  "outputs": {
+   "depthnet_out": [
+    6,
+    105,
+    14,
+    30
+   ]
+  },
+  "source": "onnx/camenc_avgpoolchain_op13_sim.onnx",
+  "resize_changed": [
+   "/up1/up/Resize"
+  ],
+  "out_abs_max_source": 10.01828384399414,
+  "max_abs_diff_vs_source": 1.9595284461975098,
+  "mean_abs_diff_vs_source": 0.14850875735282898
+ },
+ "camenc_avgpoolchain_hp_b3": {
+  "file": "onnx/camenc_avgpoolchain_hp_b3_op13_sim.onnx",
+  "bytes": 31991081,
+  "md5": "eaa0d0381b801a7747fdc29ec0e26425",
+  "checker": "ok (full_check=True)",
+  "inputs": {
+   "images": [
+    3,
+    3,
+    224,
+    480
+   ]
+  },
+  "outputs": {
+   "depthnet_out": [
+    3,
+    105,
+    14,
+    30
+   ]
+  },
+  "source": "camenc_avgpoolchain_hp, batch dim set to 3",
+  "max_abs_diff_vs_first3_of_b6": 0.0
+ },
+ "bevenc_hp": {
+  "file": "onnx/bevenc_hp_op13_sim.onnx",
+  "bytes": 18390074,
+  "md5": "3155dab84cb1d72b67287c6619620051",
+  "checker": "ok (full_check=True)",
+  "inputs": {
+   "bev_feat": [
+    1,
+    64,
+    200,
+    200
+   ]
+  },
+  "outputs": {
+   "bev_logits": [
+    1,
+    1,
+    200,
+    200
+   ]
+  },
+  "source": "onnx/bevenc_op13_sim.onnx",
+  "resize_changed": [
+   "/up1/up/Resize",
+   "/up2/up2.0/Resize"
+  ],
+  "out_abs_max_source": 31.397262573242188,
+  "max_abs_diff_vs_source": 14.307035446166992,
+  "mean_abs_diff_vs_source": 1.5300360918045044
+ }
+}

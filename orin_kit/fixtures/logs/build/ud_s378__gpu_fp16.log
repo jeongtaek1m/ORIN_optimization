@@ -1,0 +1,5 @@
+SYNTHETIC FIXTURE - hand-written to test scripts/parse_results.py. These numbers are NOT measurements.
+&&&& RUNNING TensorRT.trtexec [TensorRT v100300] # trtexec --onnx=onnx/x.onnx --saveEngine=engines/ud_s378__gpu_fp16.engine 
+[11/22/2026-09:00:00] [I] Start parsing network model.
+[11/22/2026-09:01:40] [I] Engine built in 100.0 sec.
+&&&& PASSED TensorRT.trtexec [TensorRT v100300] # trtexec (fixture)

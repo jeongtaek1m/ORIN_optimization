@@ -1,0 +1,17 @@
+{
+ "_fixture": "SYNTHETIC FIXTURE - hand-written to test scripts/parse_results.py. These numbers are NOT measurements.",
+ "verdict": "OK",
+ "output": "pts_3d",
+ "dims": [
+  6,
+  3,
+  378,
+  658
+ ],
+ "nonfinite": 0,
+ "worst_median_rel": 0.002,
+ "worst_p99_rel": 0.01,
+ "worst_frac_rel_gt_5pct": 0.0001,
+ "max_abs_m": 0.5,
+ "per_image": []
+}

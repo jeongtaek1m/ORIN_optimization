@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""FAKE tegrastats for testing scripts/run_all.sh on a non-Jetson machine. Prints made-up lines until stopped."""
+import os
+import signal
+import sys
+import time
+
+interval = 1.0
+if "--interval" in sys.argv:
+    interval = float(sys.argv[sys.argv.index("--interval") + 1]) / 1000.0
+signal.signal(signal.SIGINT, lambda *_: sys.exit(0))
+signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+# FAKE_TS_NOROOT=1 mimics the (unverified) non-root output: no clock after EMC/GR3D, no NVDLA fields
+clocks = ("EMC_FREQ 10% GR3D_FREQ 50%" if os.environ.get("FAKE_TS_NOROOT") == "1"
+          else "EMC_FREQ 10%@3199 GR3D_FREQ 50%@[1300,1300] NVDLA0 off NVDLA1 off")
+while True:
+    print(time.strftime("%m-%d-%Y %H:%M:%S") + " RAM 1000/62841MB (FAKE) " + clocks +
+          " tj@40.0C VDD_GPU_SOC 1000mW/1000mW VDD_CPU_CV 500mW/500mW VIN_SYS_5V0 3000mW/3000mW", flush=True)
+    time.sleep(interval)

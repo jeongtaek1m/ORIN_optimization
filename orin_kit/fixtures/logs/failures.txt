@@ -1,0 +1,1 @@
+2026-11-22 09:00:02  build ud_l378__gpu_fp16  rc=1  logs/build/ud_l378__gpu_fp16.log
